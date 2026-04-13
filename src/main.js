@@ -274,6 +274,13 @@ function checkLines() {
 
         boardEntity.triggerBubblePopAnimation(blocksCleared);
 
+        GameState.linesClearedTotal += linesCleared;
+        const newBombs = Math.floor(GameState.linesClearedTotal / 10);
+        if (newBombs > 0) {
+            GameState.items.bomb = Math.min(3, GameState.items.bomb + newBombs); // Max 3 bombs
+            GameState.linesClearedTotal %= 10;
+        }
+
         if (linesCleared >= 2) {
             if(GameState.settings.sfx) AudioManager.playCombo();
             document.getElementById('board-area').classList.add('shake');

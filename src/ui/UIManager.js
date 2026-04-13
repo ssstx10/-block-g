@@ -184,7 +184,7 @@ export const UI = {
         const btnBomb = document.getElementById('btn-bomb');
         if (!btnBomb) return;
         
-        btnBomb.innerText = `💣 炸弹 (${GameState.items.bomb}/1)`;
+        btnBomb.innerText = `💣 炸弹 (${GameState.items.bomb}/3)`;
         if (GameState.items.bomb === 0) {
             btnBomb.classList.add('locked');
             btnBomb.classList.remove('active');

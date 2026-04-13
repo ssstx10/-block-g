@@ -18,6 +18,7 @@ class GameStateStore {
         this.levelGoals = LEVEL_GOALS;
         this.items = { bomb: 1 };
         this.isBombActive = false;
+        this.linesClearedTotal = 0; // Tracks lines cleared for bomb replenishment
     }
 
     loadHighScore() {
