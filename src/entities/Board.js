@@ -94,9 +94,31 @@ export class Board {
         // Check if placement is valid
         if (this.canPlace(draggedPiece, row, col)) {
             
+            this.drawTintedDropShadow(draggedPiece, row, col);
+            
             // Check what lines it would clear
             this.drawPredictionHighlight(draggedPiece, row, col);
         }
+    }
+
+    drawTintedDropShadow(piece, row, col) {
+        this.ctx.fillStyle = COLORS[piece.shapeDef.color];
+        this.ctx.globalAlpha = 0.3; // jelly style shadow
+        for (let r = 0; r < piece.rows; r++) {
+            for (let c = 0; c < piece.shapeDef.matrix[r].length; c++) {
+                if (piece.shapeDef.matrix[r][c] === 1) {
+                    const x = (col + c) * CELL_SIZE;
+                    const y = (row + r) * CELL_SIZE;
+                    this.ctx.fillRect(x, y, CELL_SIZE, CELL_SIZE);
+                    
+                    // inner glow style shadow border
+                    this.ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+                    this.ctx.lineWidth = 2;
+                    this.ctx.strokeRect(x+2, y+2, CELL_SIZE-4, CELL_SIZE-4);
+                }
+            }
+        }
+        this.ctx.globalAlpha = 1.0;
     }
 
     drawPredictionHighlight(piece, row, col) {

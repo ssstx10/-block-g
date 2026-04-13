@@ -28,10 +28,29 @@ function init() {
 }
 
 function generatePreviewPieces(stage) {
-    GameState.previewPieces = [];
-    for (let i = 0; i < 3; i++) {
-        const shapeDef = getRandomPieceForStage(stage);
-        GameState.previewPieces.push(new Piece(shapeDef));
+    let validSet = false;
+    let attempts = 0;
+    
+    while (!validSet && attempts < 50) {
+        GameState.previewPieces = [];
+        for (let i = 0; i < 3; i++) {
+            const shapeDef = getRandomPieceForStage(stage);
+            GameState.previewPieces.push(new Piece(shapeDef));
+        }
+        
+        if (canPlaceAnyPiece()) {
+            validSet = true;
+        }
+        attempts++;
+    }
+    
+    // Safety fallback just in case
+    if (!validSet) {
+        GameState.previewPieces = [];
+        const fallbackShape = { id: 1, matrix: [[1]], color: 1, key: '1x1' };
+        GameState.previewPieces.push(new Piece(fallbackShape));
+        GameState.previewPieces.push(new Piece(fallbackShape));
+        GameState.previewPieces.push(new Piece(fallbackShape));
     }
 }
 

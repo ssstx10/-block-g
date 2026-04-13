@@ -1,7 +1,6 @@
-// Constants for dimensions and configurations
-export const BOARD_COLS = 10;
-export const BOARD_ROWS = 10;
-export const CELL_SIZE = 36; // Dimensions matching 360px board
+export const BOARD_COLS = 8;
+export const BOARD_ROWS = 8;
+export const CELL_SIZE = 45; // 8x45 = 360px width
 
 export const COLORS = [
     'transparent', // 0: empty

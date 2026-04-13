@@ -1,4 +1,4 @@
-import { LEVEL_GOALS } from '../config/gameConfig.js';
+import { LEVEL_GOALS, BOARD_ROWS, BOARD_COLS } from '../config/gameConfig.js';
 
 class GameStateStore {
     constructor() {
@@ -10,7 +10,7 @@ class GameStateStore {
         this.currentLevel = 1;
         this.score = 0;
         this.highScore = this.loadHighScore();
-        this.board = Array.from({length: 10}, () => Array(10).fill(0));
+        this.board = Array.from({length: BOARD_ROWS}, () => Array(BOARD_COLS).fill(0));
         this.previewPieces = [];
         this.levelProgress = this.loadLevelProgress();
         this.settings = { music: true, sfx: true };

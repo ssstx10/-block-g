@@ -1,5 +1,5 @@
 import { GameState } from '../systems/GameState.js';
-import { LEVEL_GOALS } from '../config/gameConfig.js';
+import { LEVEL_GOALS, BOARD_ROWS, BOARD_COLS } from '../config/gameConfig.js';
 import { AudioManager } from '../systems/AudioManager.js';
 
 export const UI = {
@@ -74,7 +74,7 @@ export const UI = {
         GameState.score = 0;
         GameState.currentLevel = level || 1;
         GameState.endless = endless;
-        GameState.board = Array.from({length: 10}, () => Array(10).fill(0));
+        GameState.board = Array.from({length: BOARD_ROWS}, () => Array(BOARD_COLS).fill(0));
         
         this.updateScore();
         if (endless) {
