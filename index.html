@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Block Puzzle</title>
+    <!-- Using Fredoka One for title & cute vibe, Nunito for UI text -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <div id="app">
+        <div id="game-container">
+            <!-- Main Menu Screen -->
+            <div id="menu-screen" class="screen active">
+                <div class="title-container">
+                    <h1>Block</h1>
+                    <h1>Puzzle</h1>
+                </div>
+                <div class="menu-buttons">
+                    <button id="btn-start" class="btn primary">关卡模式</button>
+                    <button id="btn-endless" class="btn secondary">无尽模式</button>
+                    <button id="btn-settings-open" class="btn icon">⚙️</button>
+                </div>
+            </div>
+
+            <!-- Level Select Screen -->
+            <div id="level-screen" class="screen">
+                <h2>选择关卡</h2>
+                <div id="level-grid" class="grid-container"></div>
+                <button class="btn return btn-back-menu">返回主页</button>
+            </div>
+
+            <!-- Gameplay Screen -->
+            <div id="game-screen" class="screen">
+                <div id="header">
+                    <button id="btn-sound" class="btn icon btn-small">🔊</button>
+                    <div class="score-container">
+                        <div class="target-score" id="ui-target-score">目标: <span id="target-val">500</span></div>
+                        <div class="current-score" id="ui-score">得分: <span id="score-val">0</span></div>
+                    </div>
+                    <button id="btn-pause" class="btn icon btn-small">⏸️</button>
+                </div>
+                
+                <div id="board-area">
+                    <canvas id="game-canvas" width="360" height="360"></canvas>
+                </div>
+
+                <div id="preview-area">
+                    <canvas id="preview-canvas" width="360" height="120"></canvas>
+                </div>
+            </div>
+
+            <!-- Modals Overlay -->
+            <div id="modal-overlay" class="hidden">
+                <!-- Game Over Modal -->
+                <div id="gameover-modal" class="modal hidden">
+                    <h2 id="go-title">游戏结束</h2>
+                    <div class="score-display">
+                        <p>本次得分</p>
+                        <h3 id="go-score">0</h3>
+                    </div>
+                    <p id="go-high" class="high-score">最高分: 0</p>
+                    <div class="modal-buttons">
+                        <button id="btn-restart" class="btn primary">再来一局</button>
+                        <button id="btn-menu" class="btn secondary btn-back-menu">返回主页</button>
+                    </div>
+                </div>
+
+                <!-- Settings Modal -->
+                <div id="settings-modal" class="modal hidden">
+                    <h2>设置</h2>
+                    <div class="setting-item">
+                        <span>音效 (SFX)</span>
+                        <label class="switch">
+                            <input type="checkbox" id="toggle-sfx" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <span>音乐 (BGM)</span>
+                        <label class="switch">
+                            <input type="checkbox" id="toggle-music" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <button id="btn-settings-close" class="btn primary">确定</button>
+                </div>
+                
+                <!-- Pause Modal -->
+                <div id="pause-modal" class="modal hidden">
+                    <h2>游戏暂停</h2>
+                    <div class="modal-buttons">
+                        <button id="btn-resume" class="btn primary">继续游戏</button>
+                        <button id="btn-restart-pause" class="btn secondary">重新开始</button>
+                        <button class="btn secondary btn-back-menu">返回主页</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ES6 Module Entry Point -->
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+:root {
+    --color-bg: #F5F5F5;
+    --color-grid: #E0E0E0;
+    --color-text: #4a4a4a;
+    --color-accent: #FFD700;
+    --color-primary: #FFB6C1; /* Pink */
+    --color-secondary: #87CEEB; /* Blue */
+    
+    /* Font families */
+    --font-heading: 'Fredoka One', cursive, sans-serif;
+    --font-body: 'Nunito', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none; /* Prevent text selection in games */
+}
+
+body {
+    background-color: #333; /* Dark background to frame the app */
+    font-family: var(--font-body);
+    color: var(--color-text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#app {
+    width: 100%;
+    max-width: 420px;
+    height: 100%;
+    max-height: 850px;
+    background-color: var(--color-bg);
+    position: relative;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+#game-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Screens */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* Typography */
+h1, h2 {
+    font-family: var(--font-heading);
+    text-align: center;
+    color: var(--color-text);
+    letter-spacing: 2px;
+}
+
+/* App Buttons */
+.btn {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px 0;
+    transition: transform 0.1s, filter 0.1s;
+    outline: none;
+    text-transform: uppercase;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn.primary {
+    background-color: var(--color-primary);
+    color: white;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+    box-shadow: 0 4px 0 #d1959f;
+}
+
+.btn.primary:active {
+    box-shadow: 0 0px 0 #d1959f;
+    transform: translateY(4px);
+}
+
+.btn.secondary {
+    background-color: var(--color-secondary);
+    color: white;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+    box-shadow: 0 4px 0 #6ba4bc;
+}
+.btn.secondary:active:not(.locked) {
+    box-shadow: 0 0px 0 #6ba4bc;
+    transform: translateY(4px);
+}
+
+.btn.locked {
+    background-color: #a0a0a0;
+    color: #e0e0e0;
+    box-shadow: 0 4px 0 #7e7e7e;
+    cursor: not-allowed;
+    text-shadow: none;
+    transform: none;
+}
+
+.btn.icon {
+    font-size: 2rem;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    box-shadow: 0 4px 0 #e0e0e0;
+}
+
+/* Main Menu Specifics */
+#menu-screen {
+    justify-content: center;
+    align-items: center;
+}
+
+.title-container {
+    margin-bottom: 50px;
+}
+
+.title-container h1 {
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--color-primary);
+    text-shadow: 2px 2px 0 var(--color-text), -2px -2px 0 var(--color-text), 2px -2px 0 var(--color-text), -2px 2px 0 var(--color-text), 0 8px 0 rgba(0,0,0,0.2);
+}
+.title-container h1:last-child {
+    color: var(--color-secondary);
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 250px;
+}
+
+.menu-buttons .btn {
+    width: 100%;
+}
+
+/* Modals Overlay */
+#modal-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#modal-overlay.hidden {
+    display: none;
+}
+
+.modal {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 85%;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal h2 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+    color: var(--color-primary);
+}
+
+/* Header UI in Game Screen */
+#game-screen {
+    padding: 15px 10px;
+}
+
+#header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+.score-container {
+    background: white;
+    padding: 10px 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    text-align: center;
+    min-width: 150px;
+}
+
+.target-score {
+    font-size: 0.9rem;
+    color: #888;
+    font-weight: bold;
+}
+
+.current-score {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--color-accent);
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+}
+
+.btn-small {
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+    padding: 0;
+}
+
+/* Canvas wrappers to center them */
+#board-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+#game-canvas {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+}
+
+#preview-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+}
+
+#preview-canvas {
+    border-radius: 10px;
+    background: transparent;
+}
+
+/* Animations */
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(3px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(1px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+.shake {
+    animation: shake 0.3s;
+    animation-iteration-count: 1;
+}
