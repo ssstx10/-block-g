@@ -1,10 +1,12 @@
 :root {
-    --color-bg: #F5F5F5;
-    --color-grid: #E0E0E0;
-    --color-text: #4a4a4a;
-    --color-accent: #FFD700;
-    --color-primary: #FFB6C1; /* Pink */
-    --color-secondary: #87CEEB; /* Blue */
+    --color-bg: #F0F4F8;
+    --color-grid: #D9E2EC;
+    --color-text: #334E68;
+    --color-accent: #F59E0B;
+    --color-primary: #FF6B81;
+    --color-primary-shadow: #D63031;
+    --color-secondary: #00CECB;
+    --color-secondary-shadow: #00A8A5;
     
     /* Font families */
     --font-heading: 'Fredoka One', cursive, sans-serif;
@@ -94,11 +96,11 @@ h1, h2 {
     background-color: var(--color-primary);
     color: white;
     text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
-    box-shadow: 0 4px 0 #d1959f;
+    box-shadow: 0 4px 0 var(--color-primary-shadow);
 }
 
 .btn.primary:active {
-    box-shadow: 0 0px 0 #d1959f;
+    box-shadow: 0 0px 0 var(--color-primary-shadow);
     transform: translateY(4px);
 }
 
@@ -106,17 +108,17 @@ h1, h2 {
     background-color: var(--color-secondary);
     color: white;
     text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
-    box-shadow: 0 4px 0 #6ba4bc;
+    box-shadow: 0 4px 0 var(--color-secondary-shadow);
 }
 .btn.secondary:active:not(.locked) {
-    box-shadow: 0 0px 0 #6ba4bc;
+    box-shadow: 0 0px 0 var(--color-secondary-shadow);
     transform: translateY(4px);
 }
 
 .btn.locked {
-    background-color: #a0a0a0;
-    color: #e0e0e0;
-    box-shadow: 0 4px 0 #7e7e7e;
+    background-color: #BCCCDC;
+    color: #F0F4F8;
+    box-shadow: 0 4px 0 #9FB3C8;
     cursor: not-allowed;
     text-shadow: none;
     transform: none;

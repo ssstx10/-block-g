@@ -18,7 +18,7 @@ export class Piece {
     renderInPreview(ctx, slotStartX, slotWidth, py) {
         if (!this.active || this.isDragging) return;
 
-        const pCellSize = 16;
+        const pCellSize = 28;
         const startX = slotStartX + (slotWidth - (this.cols * pCellSize)) / 2;
         const startY = py - (this.rows * pCellSize) / 2;
 
