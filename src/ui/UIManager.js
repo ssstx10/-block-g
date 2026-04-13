@@ -77,6 +77,7 @@ export const UI = {
         GameState.board = Array.from({length: BOARD_ROWS}, () => Array(BOARD_COLS).fill(0));
         
         this.updateScore();
+        this.updateBombUI();
         if (endless) {
             this.targetDisplay.innerText = "无尽";
         } else {
@@ -162,5 +163,36 @@ export const UI = {
         document.getElementById('toggle-music')?.addEventListener('change', (e) => {
             GameState.settings.music = e.target.checked;
         });
+
+        // Bomb Button Logic
+        const btnBomb = document.getElementById('btn-bomb');
+        if (btnBomb) {
+            btnBomb.addEventListener('click', () => {
+                if (GameState.items.bomb > 0) {
+                    GameState.isBombActive = !GameState.isBombActive;
+                    if (GameState.isBombActive) {
+                        btnBomb.classList.add('active');
+                    } else {
+                        btnBomb.classList.remove('active');
+                    }
+                }
+            });
+        }
+    },
+
+    updateBombUI() {
+        const btnBomb = document.getElementById('btn-bomb');
+        if (!btnBomb) return;
+        
+        btnBomb.innerText = `💣 炸弹 (${GameState.items.bomb}/1)`;
+        if (GameState.items.bomb === 0) {
+            btnBomb.classList.add('locked');
+            btnBomb.classList.remove('active');
+            GameState.isBombActive = false;
+        } else {
+            btnBomb.classList.remove('locked');
+            if (GameState.isBombActive) btnBomb.classList.add('active');
+            else btnBomb.classList.remove('active');
+        }
     }
 };

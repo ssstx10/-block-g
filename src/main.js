@@ -61,7 +61,7 @@ function gameLoop() {
         
         // Render dragging piece on top of everything
         const dragged = GameState.previewPieces.find(p => p.isDragging);
-        if (dragged) {
+        if (dragged && !GameState.isBombActive) {
             dragged.renderWhileDragging(boardEntity.ctx);
         }
     }
@@ -97,6 +97,8 @@ function initInteraction() {
 
     const onDown = (e) => {
         if (GameState.screen !== 'playing') return;
+        if (GameState.isBombActive) return; // Block dragging if bomb active
+        
         const pos = getEventPos(e, previewCanvas);
         
         const slotWidth = previewCanvas.width / 3;
@@ -144,6 +146,64 @@ function initInteraction() {
     
     window.addEventListener('mouseup', onUp);
     window.addEventListener('touchend', onUp);
+
+    // Bomb Targeting Interaction
+    if (boardEntity.canvas) {
+        boardEntity.canvas.addEventListener('mousemove', (e) => {
+            if (GameState.isBombActive) {
+                const pos = getEventPos(e, boardEntity.canvas);
+                GameState.bombHoverCol = Math.floor(pos.x / CELL_SIZE);
+                GameState.bombHoverRow = Math.floor(pos.y / CELL_SIZE);
+            } else {
+                GameState.bombHoverCol = -1;
+            }
+        });
+        boardEntity.canvas.addEventListener('mouseleave', () => { GameState.bombHoverCol = -1; });
+
+        boardEntity.canvas.addEventListener('click', (e) => {
+            if (GameState.isBombActive && GameState.items.bomb > 0) {
+                const pos = getEventPos(e, boardEntity.canvas);
+                handleBombBlast(Math.floor(pos.y / CELL_SIZE), Math.floor(pos.x / CELL_SIZE));
+            }
+        });
+    }
+}
+
+function handleBombBlast(row, col) {
+    let blocksCleared = [];
+
+    for (let r = row - 1; r <= row + 1; r++) {
+        for (let c = col - 1; c <= col + 1; c++) {
+            if (r >= 0 && r < BOARD_ROWS && c >= 0 && c < BOARD_COLS) {
+                if (GameState.board[r][c] !== 0) {
+                    blocksCleared.push({r, c, color: GameState.board[r][c]});
+                    GameState.board[r][c] = 0;
+                }
+            }
+        }
+    }
+
+    if (blocksCleared.length > 0) {
+        GameState.items.bomb -= 1;
+        GameState.isBombActive = false;
+        UI.updateBombUI();
+        
+        if (GameState.settings.sfx) AudioManager.playCombo(); // big explosion
+        document.getElementById('board-area').classList.add('shake');
+        setTimeout(() => document.getElementById('board-area').classList.remove('shake'), 400);
+
+        boardEntity.triggerBubblePopAnimation(blocksCleared);
+        
+        GameState.addScore(blocksCleared.length * 20); 
+        
+        checkLines(); // Maybe they cleared a full line thanks to the bomb hole 
+        UI.updateScore();
+
+        if (GameState.previewPieces.every(p => !p.active)) {
+            generatePreviewPieces(GameState.currentLevel);
+        }
+        checkGameOver();
+    }
 }
 
 function handlePieceDrop(piece) {
@@ -204,7 +264,15 @@ function checkLines() {
         let multiplier = (linesCleared > 1) ? linesCleared : 1;
         GameState.addScore((linesCleared * 100) * multiplier);
         
-        boardEntity.triggerClearAnimation(rowsToClear, colsToClear);
+        let blocksCleared = [];
+        rowsToClear.forEach(r => {
+            for(let c=0; c<BOARD_COLS; c++) blocksCleared.push({r, c, color: 0}); // Simplified for rows
+        });
+        colsToClear.forEach(c => {
+            for(let r=0; r<BOARD_ROWS; r++) blocksCleared.push({r, c, color: 0});
+        });
+
+        boardEntity.triggerBubblePopAnimation(blocksCleared);
 
         if (linesCleared >= 2) {
             if(GameState.settings.sfx) AudioManager.playCombo();

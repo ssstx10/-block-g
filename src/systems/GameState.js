@@ -16,6 +16,8 @@ class GameStateStore {
         this.settings = { music: true, sfx: true };
         this.endless = false;
         this.levelGoals = LEVEL_GOALS;
+        this.items = { bomb: 1 };
+        this.isBombActive = false;
     }
 
     loadHighScore() {

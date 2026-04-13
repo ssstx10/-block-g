@@ -10,10 +10,8 @@ export class Board {
             this.ctx = this.canvas.getContext('2d');
         }
 
-        // Store flash states for animations
-        this.flashRows = [];
-        this.flashCols = [];
-        this.flashAlpha = 0;
+        // Store particles for bubble pop animations
+        this.particles = [];
     }
 
     render() {
@@ -39,22 +37,11 @@ export class Board {
         // Feature: Hover prediction
         this.drawHoverPrediction();
 
-        // Feature: Clear Flash Animation overlay
-        if (this.flashAlpha > 0) {
-            this.ctx.fillStyle = `rgba(255, 255, 255, ${this.flashAlpha})`;
-            this.flashRows.forEach(r => {
-                this.ctx.fillRect(0, r * CELL_SIZE, this.canvas.width, CELL_SIZE);
-            });
-            this.flashCols.forEach(c => {
-                this.ctx.fillRect(c * CELL_SIZE, 0, CELL_SIZE, this.canvas.height);
-            });
-            this.flashAlpha -= 0.05; // Fade out
-            if (this.flashAlpha < 0) {
-                this.flashAlpha = 0;
-                this.flashRows = [];
-                this.flashCols = [];
-            }
-        }
+        // Feature: Bomb Targeting Red Box
+        this.drawBombTargeting();
+
+        // Feature: Bubble Pop Particles
+        this.drawParticles();
     }
 
     drawFilledCell(x, y, colorId) {
@@ -194,9 +181,59 @@ export class Board {
         }
     }
 
-    triggerClearAnimation(rows, cols) {
-        this.flashRows = rows;
-        this.flashCols = cols;
-        this.flashAlpha = 1.0;
+    triggerBubblePopAnimation(blocks) {
+        blocks.forEach(block => {
+            const count = 3 + Math.floor(Math.random() * 3);
+            for (let i = 0; i < count; i++) {
+                this.particles.push({
+                    x: block.c * CELL_SIZE + CELL_SIZE/2 + (Math.random() * 20 - 10),
+                    y: block.r * CELL_SIZE + CELL_SIZE/2 + (Math.random() * 20 - 10),
+                    radius: 2 + Math.random() * 5,
+                    maxRadius: 15 + Math.random() * 15,
+                    alpha: 1.0,
+                    velocity: 0.5 + Math.random(),
+                });
+            }
+        });
+    }
+
+    drawParticles() {
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+            let p = this.particles[i];
+            this.ctx.beginPath();
+            this.ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            this.ctx.fillStyle = `rgba(255,255,255,${Math.max(0, p.alpha * 0.4)})`;
+            this.ctx.fill();
+            this.ctx.lineWidth = 2;
+            this.ctx.strokeStyle = `rgba(255, 255, 255, ${Math.max(0, p.alpha)})`;
+            this.ctx.stroke();
+
+            p.radius += p.velocity * 2;
+            p.alpha -= 0.05;
+
+            if (p.alpha <= 0) {
+                this.particles.splice(i, 1);
+            }
+        }
+    }
+
+    drawBombTargeting() {
+        if (GameState.isBombActive && GameState.bombHoverCol >= 0 && GameState.bombHoverRow >= 0) {
+            const row = GameState.bombHoverRow;
+            const col = GameState.bombHoverCol;
+
+            this.ctx.fillStyle = 'rgba(255, 0, 0, 0.3)';
+            this.ctx.strokeStyle = 'rgba(255, 50, 50, 0.8)';
+            this.ctx.lineWidth = 3;
+
+            for (let r = row - 1; r <= row + 1; r++) {
+                for (let c = col - 1; c <= col + 1; c++) {
+                    if (r >= 0 && r < BOARD_ROWS && c >= 0 && c < BOARD_COLS) {
+                        this.ctx.fillRect(c * CELL_SIZE, r * CELL_SIZE, CELL_SIZE, CELL_SIZE);
+                        this.ctx.strokeRect(c * CELL_SIZE + 2, r * CELL_SIZE + 2, CELL_SIZE - 4, CELL_SIZE - 4);
+                    }
+                }
+            }
+        }
     }
 }

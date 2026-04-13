@@ -1,0 +1,11 @@
+# 架构约束
+- 技术栈：纯原生 Canvas 2D + ES6 Modules 体系，禁止引入 React/Vue/Phaser 等重型外部框架或构建打包工具逻辑。
+- 数据层：`src/systems/GameState.js` 是全应用唯一的状态真理数据源（Single Source of Truth），绝不允许分散化状态；一切得分、关卡更新只经过该文件。
+- 模块边界：
+  - `src/config/`: 项目死常量配置统一存放处，例如颜色、行列数（`gameConfig.js`）。
+  - `src/utils/`: 纯函数、无状态工具箱（`shapes.js` 提供积木库和抽卡池）。
+  - `src/entities/`: 仅负责独立实体的自身绘制与自有逻辑演算（`Board.js`, `Piece.js`）。
+  - `src/systems/`: 后台业务的独立子系统接驳处（`GameState.js`, `AudioManager.js`）。
+  - `src/ui/`: 纯 DOM/HTML 用户界面的生命周期与事件管控层（`UIManager.js`）。
+  - `src/main.js`: 系统的指挥家，管理 Game Loop 及主事件。
+- 禁止事项：绝对严禁在视图绘制逻辑(`Board.js`)中混入分数判定或存储系统！禁止再撰写长度超过 300 行的“面条型超级文件”混用逻辑！
