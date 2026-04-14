@@ -61,6 +61,18 @@ export const UI = {
             this.scoreDisplay.innerText = GameState.score;
         }
         
+        // Progress Bar Update
+        const prog = document.getElementById('score-progress');
+        if (prog) {
+            if (GameState.endless) {
+                prog.style.width = '100%';
+            } else {
+                const target = GameState.levelGoals[GameState.currentLevel - 1];
+                const pct = Math.min(100, Math.max(0, (GameState.score / target) * 100));
+                prog.style.width = `${pct}%`;
+            }
+        }
+        
         // Level clear condition
         if (!GameState.endless && GameState.score >= GameState.levelGoals[GameState.currentLevel - 1]) {
             GameState.unlockNextLevel(GameState.currentLevel + 1);
@@ -96,25 +108,53 @@ export const UI = {
         if (!levelGrid) return;
         
         levelGrid.innerHTML = ''; // prevent duplicates on re-render
-        levelGrid.style.display = 'grid';
-        levelGrid.style.gridTemplateColumns = 'repeat(3, 1fr)';
-        levelGrid.style.gap = '15px';
-        levelGrid.style.margin = '20px 0';
+        
+        // Add chapter label
+        const chapterLabel = document.createElement('div');
+        chapterLabel.innerText = "— 第一章 —";
+        chapterLabel.style.width = '100%';
+        chapterLabel.style.textAlign = 'center';
+        chapterLabel.style.fontSize = '14px';
+        chapterLabel.style.color = 'var(--color-text-dim)';
+        chapterLabel.style.marginBottom = '15px';
+        levelGrid.appendChild(chapterLabel);
+        
+        const gridWrapper = document.createElement('div');
+        gridWrapper.style.display = 'grid';
+        gridWrapper.style.gridTemplateColumns = 'repeat(3, 1fr)';
+        gridWrapper.style.gap = '15px';
+        levelGrid.appendChild(gridWrapper);
         
         for (let i = 1; i <= 10; i++) {
             const btn = document.createElement('button');
             const unlocked = GameState.isLevelUnlocked(i);
+            const cleared = GameState.levelProgress[i - 1];
             
-            btn.className = `btn secondary ${!unlocked ? 'locked' : ''}`;
+            btn.className = 'btn level-btn';
             btn.style.width = '100%';
-            btn.innerText = unlocked ? i : '🔒 ' + i;
+            btn.style.position = 'relative'; 
+            
+            if (!unlocked) {
+                btn.classList.add('locked');
+                btn.innerText = '🔒 ' + i;
+            } else if (cleared) {
+                btn.classList.add('cleared');
+                btn.innerText = i;
+                const star = document.createElement('span');
+                star.innerText = '★';
+                star.className = 'level-star';
+                btn.appendChild(star);
+            } else {
+                btn.classList.add('current');
+                btn.innerText = i;
+            }
             
             if (unlocked) {
                 btn.addEventListener('click', () => {
                     this.startGame(i, false);
                 });
             }
-            levelGrid.appendChild(btn);
+            gridWrapper.appendChild(btn);
         }
     },
 
@@ -184,7 +224,7 @@ export const UI = {
         const btnBomb = document.getElementById('btn-bomb');
         if (!btnBomb) return;
         
-        btnBomb.innerText = `💣 炸弹 (${GameState.items.bomb}/3)`;
+        btnBomb.innerHTML = `<span class="icon-wrap">💣</span> 炸弹 (${GameState.items.bomb}/3)`;
         if (GameState.items.bomb === 0) {
             btnBomb.classList.add('locked');
             btnBomb.classList.remove('active');

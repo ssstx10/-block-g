@@ -11,16 +11,46 @@
 <body>
     <div id="app">
         <div id="game-container">
+            <!-- Top elliptical decoration -->
+            <div class="top-decor">
+                <div class="dot d1"></div>
+                <div class="dot d2"></div>
+                <div class="dot d3"></div>
+                <div class="dot d4"></div>
+            </div>
+
+            <!-- Corner decorations -->
+            <div class="corner-decor bottom-left">
+                <div class="cube c1"></div>
+                <div class="cube c2"></div>
+            </div>
+            <div class="corner-decor bottom-right">
+                <div class="cube c3"></div>
+                <div class="cube c4"></div>
+            </div>
+
             <!-- Main Menu Screen -->
             <div id="menu-screen" class="screen active">
                 <div class="title-container">
-                    <h1>Block</h1>
-                    <h1>Puzzle</h1>
+                    <div class="logo-icon">
+                        <div class="logo-grid">
+                            <i></i><i></i><i></i>
+                            <i></i><i></i><i></i>
+                            <i></i><i></i><i></i>
+                        </div>
+                    </div>
+                    <h1>方块拼拼</h1>
+                    <h1 class="subtitle">Block Puzzle</h1>
                 </div>
                 <div class="menu-buttons">
-                    <button id="btn-start" class="btn primary">关卡模式</button>
-                    <button id="btn-endless" class="btn secondary">无尽模式</button>
-                    <button id="btn-settings-open" class="btn icon">⚙️</button>
+                    <button id="btn-start" class="btn primary">✦ 关卡模式</button>
+                    <button id="btn-endless" class="btn secondary">◇ 无尽模式</button>
+                    
+                    <div class="bottom-action-bar">
+                        <button class="btn icon">🏆</button>
+                        <button id="btn-settings-open" class="btn icon">⚙️</button>
+                        <button class="btn icon">💡</button>
+                    </div>
                 </div>
             </div>
 
@@ -34,12 +64,12 @@
             <!-- Gameplay Screen -->
             <div id="game-screen" class="screen">
                 <div id="header">
-                    <button id="btn-sound" class="btn icon btn-small">🔊</button>
                     <div class="score-container">
-                        <div class="target-score" id="ui-target-score">目标: <span id="target-val">500</span></div>
-                        <div class="current-score" id="ui-score">得分: <span id="score-val">0</span></div>
+                        <div class="target-score" id="target-label">目标: <span id="target-val"></span></div>
+                        <div class="current-score" id="score-val">0</div>
+                        <div class="progress-track"><div class="progress-fill" id="score-progress"></div></div>
                     </div>
-                    <button id="btn-pause" class="btn icon btn-small">⏸️</button>
+                    <button id="btn-pause" class="btn-small btn secondary">⏸</button>
                 </div>
                 
                 <div id="board-area">
@@ -47,7 +77,7 @@
                 </div>
 
                 <div id="item-bar">
-                    <button id="btn-bomb" class="btn bomb-btn">💣 炸弹 (1/3)</button>
+                    <button id="btn-bomb" class="btn bomb-btn"><span class="icon-wrap">💣</span> 炸弹 (1/3)</button>
                 </div>
 
                 <div id="preview-area">

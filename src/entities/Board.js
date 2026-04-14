@@ -1,4 +1,4 @@
-import { BOARD_COLS, BOARD_ROWS, CELL_SIZE, COLORS } from '../config/gameConfig.js';
+import { BOARD_COLS, BOARD_ROWS, CELL_SIZE, COLORS, SHADOW_COLORS } from '../config/gameConfig.js';
 import { GameState } from '../systems/GameState.js';
 
 export class Board {
@@ -45,27 +45,31 @@ export class Board {
     }
 
     drawFilledCell(x, y, colorId) {
-        this.ctx.fillStyle = COLORS[colorId];
-        this.ctx.fillRect(x, y, CELL_SIZE, CELL_SIZE);
-        
-        // Highlight logic
-        this.ctx.fillStyle = 'rgba(255,255,255,0.4)';
-        this.ctx.fillRect(x + 2, y + 2, CELL_SIZE - 4, 5);
-        this.ctx.strokeStyle = 'rgba(0,0,0,0.1)';
-        this.ctx.lineWidth = 2;
-        this.ctx.strokeRect(x + 1, y + 1, CELL_SIZE - 2, CELL_SIZE - 2);
+        if (!COLORS[colorId]) return;
 
-        // Cute eyes
-        this.ctx.fillStyle = '#333';
+        // Base color slightly rounded and inset bottom shadow
         this.ctx.beginPath();
-        this.ctx.arc(x + CELL_SIZE/2 - 4, y + CELL_SIZE/2 - 2, 2, 0, Math.PI*2);
-        this.ctx.arc(x + CELL_SIZE/2 + 4, y + CELL_SIZE/2 - 2, 2, 0, Math.PI*2);
+        this.ctx.roundRect(x, y, CELL_SIZE, CELL_SIZE, 5);
+        this.ctx.fillStyle = COLORS[colorId];
         this.ctx.fill();
+        
+        // Bottom shadow (faux inset)
+        this.ctx.beginPath();
+        // Just filling the bottom few pixels with clipping or roundRect
+        this.ctx.roundRect(x, y + CELL_SIZE - 4, CELL_SIZE, 4, [0, 0, 5, 5]);
+        this.ctx.fillStyle = SHADOW_COLORS[colorId];
+        this.ctx.fill();
+
+        // Highlight logic top edge
+        this.ctx.fillStyle = 'rgba(255,255,255,0.5)';
+        this.ctx.fillRect(x + 2, y + 2, CELL_SIZE - 4, 3);
     }
 
     drawEmptyCell(x, y) {
-        this.ctx.strokeStyle = '#E0E0E0';
-        this.ctx.lineWidth = 1;
+        this.ctx.fillStyle = '#f7f4ff';
+        this.ctx.fillRect(x, y, CELL_SIZE, CELL_SIZE);
+        this.ctx.strokeStyle = '#c9bfe0';
+        this.ctx.lineWidth = 2;
         this.ctx.strokeRect(x, y, CELL_SIZE, CELL_SIZE);
     }
 

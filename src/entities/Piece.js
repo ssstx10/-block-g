@@ -1,4 +1,4 @@
-import { CELL_SIZE, COLORS } from '../config/gameConfig.js';
+import { CELL_SIZE, COLORS, SHADOW_COLORS } from '../config/gameConfig.js';
 
 export class Piece {
     constructor(shapeData) {
@@ -29,10 +29,18 @@ export class Piece {
                     const px = startX + c * pCellSize;
                     const pyCell = startY + r * pCellSize;
                     
-                    ctx.fillRect(px, pyCell, pCellSize, pCellSize);
+                    ctx.beginPath();
+                    ctx.roundRect(px, pyCell, pCellSize, pCellSize, 4);
+                    ctx.fillStyle = COLORS[this.shapeDef.color];
+                    ctx.fill();
                     
-                    ctx.strokeStyle = 'rgba(0,0,0,0.1)';
-                    ctx.strokeRect(px, pyCell, pCellSize, pCellSize);
+                    ctx.beginPath();
+                    ctx.roundRect(px, pyCell + pCellSize - 3, pCellSize, 3, [0,0,4,4]);
+                    ctx.fillStyle = SHADOW_COLORS[this.shapeDef.color];
+                    ctx.fill();
+                    
+                    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+                    ctx.fillRect(px + 1, pyCell + 1, pCellSize - 2, 2);
                 }
             }
         }
@@ -50,9 +58,18 @@ export class Piece {
                     const x = this.dragX + c * CELL_SIZE;
                     const y = this.dragY + r * CELL_SIZE;
                     
-                    ctx.fillRect(x, y, CELL_SIZE, CELL_SIZE);
-                    ctx.strokeStyle = 'rgba(0,0,0,0.2)';
-                    ctx.strokeRect(x, y, CELL_SIZE, CELL_SIZE);
+                    ctx.beginPath();
+                    ctx.roundRect(x, y, CELL_SIZE, CELL_SIZE, 5);
+                    ctx.fillStyle = COLORS[this.shapeDef.color];
+                    ctx.fill();
+                    
+                    ctx.beginPath();
+                    ctx.roundRect(x, y + CELL_SIZE - 4, CELL_SIZE, 4, [0,0,5,5]);
+                    ctx.fillStyle = SHADOW_COLORS[this.shapeDef.color];
+                    ctx.fill();
+                    
+                    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+                    ctx.fillRect(x + 2, y + 2, CELL_SIZE - 4, 3);
                 }
             }
         }
