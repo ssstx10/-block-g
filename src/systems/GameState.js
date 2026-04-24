@@ -19,6 +19,10 @@ class GameStateStore {
         this.items = { bomb: 1 };
         this.isBombActive = false;
         this.linesClearedTotal = 0; // Tracks lines cleared for bomb replenishment
+        
+        this.bombHoverRow = -1;
+        this.bombHoverCol = -1;
+        this.comboCount = 0;
     }
 
     loadHighScore() {

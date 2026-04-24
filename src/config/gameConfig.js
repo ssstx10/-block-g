@@ -9,6 +9,7 @@ export const COLORS = {
     3: '#55efc4', // 薄荷绿
     4: '#fdcb6e', // 柠檬黄
     5: '#a29bfe', // 淡紫
+    6: '#fd79a8', // 粉钻
 };
 
 export const SHADOW_COLORS = {
@@ -17,6 +18,19 @@ export const SHADOW_COLORS = {
     3: '#00876a', 
     4: '#c67c00', 
     5: '#4834d4', 
+    6: '#e84393', 
 };
 
 export const LEVEL_GOALS = [500, 800, 1500, 2500, 3500, 5000, 7000, 10000, 12000, 15000];
+
+export const SCORE = {
+    BLOCK_PLACE: 10,
+    BOMB_CLEAR: 20,
+    LINE_CLEAR: 100,
+};
+
+export const BOMB = {
+    MAX: 3,
+    LINES_TO_EARN: 10,
+};
+

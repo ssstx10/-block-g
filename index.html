@@ -47,9 +47,9 @@
                     <button id="btn-endless" class="btn secondary">◇ 无尽模式</button>
                     
                     <div class="bottom-action-bar">
-                        <button class="btn icon">🏆</button>
+                        <button id="btn-leaderboard-open" class="btn icon">🏆</button>
                         <button id="btn-settings-open" class="btn icon">⚙️</button>
-                        <button class="btn icon">💡</button>
+                        <button id="btn-rules-open" class="btn icon">💡</button>
                     </div>
                 </div>
             </div>
@@ -129,6 +129,29 @@
                         <button id="btn-restart-pause" class="btn secondary">重新开始</button>
                         <button class="btn secondary btn-back-menu">返回主页</button>
                     </div>
+                </div>
+
+                <!-- Leaderboard Modal -->
+                <div id="leaderboard-modal" class="modal hidden">
+                    <h2>排行榜</h2>
+                    <div class="score-display">
+                        <p>历史最高分</p>
+                        <h3 id="lb-high-score">0</h3>
+                    </div>
+                    <button class="btn primary btn-lb-close">确定</button>
+                </div>
+
+                <!-- Rules Modal -->
+                <div id="rules-modal" class="modal hidden">
+                    <h2>游戏教程</h2>
+                    <div style="text-align: left; font-size: 0.9rem; line-height: 1.5; color: var(--color-text); margin-bottom: 20px;">
+                        <p>1. 拖动下方方块到棋盘中。</p>
+                        <p>2. 填满一整行或一整列即可消除得分。</p>
+                        <p>3. 连续消除或单次消除多行可获得更高 <b>Combo 分数</b>！</p>
+                        <p>4. 攒满炸弹能量可以炸毁 3x3 区域！</p>
+                        <p>5. 当无法放置任何方块时，游戏结束。</p>
+                    </div>
+                    <button class="btn primary btn-rules-close">我知道了</button>
                 </div>
             </div>
         </div>

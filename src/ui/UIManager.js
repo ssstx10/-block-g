@@ -20,6 +20,8 @@ export const UI = {
             gameOver: document.getElementById('gameover-modal'),
             settings: document.getElementById('settings-modal'),
             pause: document.getElementById('pause-modal'),
+            leaderboard: document.getElementById('leaderboard-modal'),
+            rules: document.getElementById('rules-modal'),
         };
         this.scoreDisplay = document.getElementById('score-val');
         this.targetDisplay = document.getElementById('target-val');
@@ -76,9 +78,27 @@ export const UI = {
         // Level clear condition
         if (!GameState.endless && GameState.score >= GameState.levelGoals[GameState.currentLevel - 1]) {
             GameState.unlockNextLevel(GameState.currentLevel + 1);
-            alert(`Level ${GameState.currentLevel} Clear!`);
+            
+            // 显示通关弹窗而非 alert
+            const goTitle = document.getElementById('go-title');
+            if (goTitle) goTitle.innerText = `🎉 第 ${GameState.currentLevel} 关通过！`;
+            
+            document.getElementById('go-score').innerText = GameState.score;
+            document.getElementById('go-high').innerText = '最高分: ' + Math.max(GameState.score, GameState.highScore);
+            
+            const btnRestart = document.getElementById('btn-restart');
+            if (btnRestart) {
+                btnRestart.innerText = '下一关';
+                btnRestart.onclick = () => {
+                    const nextLv = Math.min(GameState.currentLevel + 1, 10);
+                    btnRestart.innerText = '再来一局'; // Reset for future usage
+                    btnRestart.onclick = null; // Remove dynamic listener so init listener works
+                    this.startGame(nextLv, false);
+                };
+            }
+            
             this.renderLevelGrid(); // Re-render grid to unlock next
-            this.showScreen('levelSelect');
+            this.showModal('gameOver');
         }
     },
 
@@ -186,6 +206,24 @@ export const UI = {
         });
 
         document.getElementById('btn-settings-close')?.addEventListener('click', () => {
+            this.hideModals();
+        });
+
+        document.getElementById('btn-leaderboard-open')?.addEventListener('click', () => {
+            const highObj = document.getElementById('lb-high-score');
+            if (highObj) highObj.innerText = GameState.highScore;
+            this.showModal('leaderboard');
+        });
+
+        document.querySelector('.btn-lb-close')?.addEventListener('click', () => {
+            this.hideModals();
+        });
+
+        document.getElementById('btn-rules-open')?.addEventListener('click', () => {
+            this.showModal('rules');
+        });
+
+        document.querySelector('.btn-rules-close')?.addEventListener('click', () => {
             this.hideModals();
         });
 
